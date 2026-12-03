@@ -221,6 +221,7 @@ static void sv_drum_sync(sa_ui *u)               /* the row picked: its slot */
 }
 
 /* a layer's pages, in FX's order */
+#define SV_MAXPAGES 16                            /* every array sv_pages fills is this long (a synth layer has 9 pages) */
 static int sv_pages(const sa_ui *u, int *p)
 {
     int n = 0;
@@ -242,7 +243,7 @@ static int sv_pages(const sa_ui *u, int *p)
 }
 static int sv_page_now(const sa_ui *u)
 {
-    int p[10], n = sv_pages(u, p);
+    int p[SV_MAXPAGES], n = sv_pages(u, p);
     return p[sv_clampi(u->fx, 0, n - 1)];
 }
 static const char *sv_page_name(int pg)
@@ -714,7 +715,7 @@ static void sv_draw_foot(sa_ui *u)
     const sa_groove *g = u->g;
     int now = sv_now(g);
     char l[24], r[24];
-    int pg[8], np = 0;
+    int pg[SV_MAXPAGES], np = 0;
     l[0] = r[0] = 0;
     if (u->page == SV_PG_LAYER) {
         np = sv_pages(u, pg);
@@ -2468,7 +2469,7 @@ void sv_button(sa_ui *u, int b, bool down)
         }
         if (u->page == SV_PG_MIXER) break;         /* (GLO turns its pages) */
         if (u->page == SV_PG_LAYER) {
-            int p[10], n = sv_pages(u, p);
+            int p[SV_MAXPAGES], n = sv_pages(u, p);
             u->fx = (u->fx + 1) % n;
             u->force = true;
         }
