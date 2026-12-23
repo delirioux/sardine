@@ -2297,7 +2297,7 @@ void sv_knob(sa_ui *u, int k, int d)
 #undef SV_ADJ
 }
 
-void sv_button(sa_ui *u, int b, bool down)
+static void sv_button_do(sa_ui *u, int b, bool down)
 {
     sa_groove *g = u->g;
     if (b == SV_B_SEQ) {                           /* (held a second: a new groove, sv_tick; a tap acts as ever) */
@@ -2430,8 +2430,8 @@ void sv_button(sa_ui *u, int b, bool down)
             u->force = true;
             sv_msg(u, u->rec ? "REC: THE GATE ON THE KEYS" : "REC OFF: THE KEYS PLAY");
         } else if (u->page == SV_PG_LAYER && u->layer >= 0) {
-            sv_button(u, SV_B_EDIT, true);         /* (elsewhere on a layer: its editor, where the keys write; */
-            sv_button(u, SV_B_EDIT, false);        /* EDIT acts on its release, a tap) */
+            sv_button_do(u, SV_B_EDIT, true);       /* (elsewhere on a layer: its editor, where the keys write; */
+            sv_button_do(u, SV_B_EDIT, false);       /* EDIT acts on its release, a tap) */
         } else if (u->page == SV_PG_EDIT) {
             sv_msg(u, "EDIT: THE KEYS WRITE");
         }
@@ -2506,6 +2506,45 @@ void sv_button(sa_ui *u, int b, bool down)
     }
 }
 
+/* a button that does more when held says so on a tap, the first SV_HINTS taps after power-on: in the header, unless
+ * the tap itself had something to say there (OCT- and OCT+: behind the octave) */
+#define SV_HINTS 2
+static void sv_hint(sa_ui *u, int b, bool said)
+{
+    static const struct { uint8_t b; const char *s; } H[] = {
+        {SV_B_PLAY, "HOLD PLAY: FADE OUT"}, {SV_B_SEQ, "HOLD SEQ: A NEW GROOVE"}, {SV_B_GLO, "HOLD GLO: STYLE MIX"},
+        {SV_B_HOME, "HOLD HOME: MENU"},     {SV_B_OCTDN, "  HOLD: WASH"},         {SV_B_OCTUP, "  HOLD: THROW"},
+        {SV_B_EDIT, "HOLD EDIT: TAPE STOP"}, {SV_B_REC, "HOLD REC: WOBBLE"},
+    };
+    for (unsigned i = 0; i < sizeof H / sizeof H[0]; ++i) {
+        bool oct = b == SV_B_OCTDN || b == SV_B_OCTUP;
+        if (H[i].b != b || u->hints[i] >= SV_HINTS || said != oct)
+            continue;
+        char m[32];
+        sv_cpy(m, oct ? u->msg : "", sizeof m);
+        sv_cat(m, H[i].s, sizeof m);
+        sv_msg(u, m);
+        u->hints[i]++;
+        return;
+    }
+}
+
+void sv_button(sa_ui *u, int b, bool down)
+{
+    int mv = b == SV_B_OCTDN ? SV_MV_WASH : b == SV_B_OCTUP ? SV_MV_THROW : b == SV_B_EDIT ? SV_MV_STOP :
+             b == SV_B_REC ? SV_MV_WOBBLE : -1;
+    bool tap = b == SV_B_PLAY ? down && !u->g->playing : down ? false : b == SV_B_SEQ ? u->seq_down && !u->seq_fired :
+               b == SV_B_GLO ? u->glo_down : b == SV_B_HOME ? u->home_down && u->home_ms < SV_MENU_HOLD_MS :
+               mv >= 0 && ((u->hb_down >> mv) & 1u) && !((u->moves >> mv) & 1u);
+    int before = u->msg_ms;
+    if (tap) u->msg_ms = 0;
+    sv_button_do(u, b, down);
+    if (!tap) return;
+    bool said = u->msg_ms > 0;
+    if (!said) u->msg_ms = before;
+    if (said || before <= 0) sv_hint(u, b, said);   /* (a message still up stays) */
+}
+
 void sv_key(sa_ui *u, int note, bool down)
 {
     if (note < SV_KEY_LO || note > SV_KEY_HI)
@@ -2528,6 +2567,7 @@ void sv_key(sa_ui *u, int note, bool down)
             sa_key(u->g, k, u->key_sent[k], false, SA_L_LEAD);
             u->key_sent[k] = -1;
         }
+        if (down) sv_msg(u, "KNOB 1 PICKS A DRUM");
         return;
     }
     int layer = lay ? u->layer : SA_L_LEAD;

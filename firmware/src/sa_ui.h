@@ -139,6 +139,7 @@ typedef struct {
     sa_code fill_orig;                    /* EDIT: the pattern as it was when EDIT opened (CURR) */
     int hot, hot_ms;                      /* the knob just turned (its card lit); 9: the chip */
     char msg[32];
+    uint8_t hints[8];                     /* how often each held function was named (sv_hint) */
     int msg_ms;
     int home_ms;
     bool home_down;

@@ -1,4 +1,4 @@
-Sardine 1.0.6: live club mixing for the FM-1. Everything planned is in; from here on it is listening and tuning.
+Sardine 1.0.7: live club mixing for the FM-1. Everything planned is in; from here on it is listening and tuning.
 
 1.0.1: the PUMP you hear: its dip in dB (down to -18 dB), held 30 ms on the kick, back like a sidechain's release.
 
@@ -14,6 +14,10 @@ they stay on too.
 
 1.0.6: WASH and THROW held together while playing no longer drop into the update mode (it looked like a crash);
 OCT- and OCT+ held 5 s go there only when stopped, counted down on the screen.
+
+1.0.7: the header names what a button does when held (HOLD GLO: STYLE MIX), the first two taps after power-on; the
+keys on an empty drum row say how to pick a drum; the footer's page list has room for every page of a layer (it wrote
+past its end on a layer with all nine).
 
 - Four layers, always there, each on or OFF: LEAD, CHORD, BASS and DRUMS. PRESETS goes from one to the next, FX
   through a layer's pages (MIX: VOLUME TYPE INSTR MUTE, MANUAL, ARP, PAN, PAN 3D, PUMP, GATE, MOD; DRUMS: MIX, MANUAL, KIT, MOD), HOME back to them all
