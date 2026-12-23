@@ -11,6 +11,7 @@
  *     synth part's sound loaded when its layer's changed, the cards into the tracks, the LEDs, the sets read and
  *     written (written while stopped), the screen.
  * Tracks: 1..3 the synth layers' parts, 4 the kit (DRUM engine). */
+#include "knob_accel.h"
 #include "sa_layer.h"
 #include "sa_sounds.h"
 #define SV_LOCK() fm1_irq_off()                    /* (the screen's previews share the engine's buffers) */
@@ -1004,6 +1005,7 @@ static void sa_moves(void)
 
 /* ---- the main loop ----------------------------------------------------------------------------------------------- */
 static uint32_t sa_notes_prev;
+static knob_accel_t sa_acc[NE];                          /* the knobs' speed */
 static void sa_input(void)
 {
     uint32_t released = 0, pressed = fm1_input_edges(&released), b, k;
@@ -1026,7 +1028,7 @@ static void sa_input(void)
         int32_t s = panel_enc(k);
         if (s) {
             fm1_irq_off();
-            sv_knob(&sa_u, KNOB[k], s);
+            sv_knob(&sa_u, KNOB[k], knob_accel(&sa_acc[k], fm1_ms, s, sv_knob_steps(&sa_u, KNOB[k])));
             fm1_irq_on();
         }
     }

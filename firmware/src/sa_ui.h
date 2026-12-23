@@ -173,6 +173,7 @@ typedef struct {
 
 void sv_init(sa_ui *u, sa_groove *g);
 void sv_knob(sa_ui *u, int knob, int delta);
+int sv_knob_steps(const sa_ui *u, int knob);   /* its value's steps from end to end, 0: a list */
 void sv_button(sa_ui *u, int button, bool down);
 void sv_key(sa_ui *u, int note, bool down);
 void sv_tick(sa_ui *u, int ms);

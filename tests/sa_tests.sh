@@ -14,5 +14,7 @@ cc -std=c11 -O2 -Wall -Wextra -Wshadow -Wdouble-promotion -Werror -DTUNA_FREESTA
    -c firmware/src/sa_layer.c -o build/host/sa_layer_fs.o
 cc -std=c11 -O2 -Wall -Ifirmware/src -o build/host/sa_layer_test tests/sa_layer_test.c firmware/src/sa_layer.c -lm
 build/host/sa_layer_test
+cc -std=c11 -O2 -Wall -Wextra -Werror -Ifirmware/src -o build/host/knob_accel_test tests/knob_accel_test.c
+build/host/knob_accel_test
 sh tests/sa_ui_test.sh build/sa_ui
 echo "sa_tests: all passed"

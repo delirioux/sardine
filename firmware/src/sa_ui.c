@@ -2016,6 +2016,29 @@ static void sv_sound_turn(sa_ui *u, int knob, int d)
     }
 }
 
+/* how many steps the knob's value has from end to end (0: a list, a switch), for the faster turns (knob_accel.h) */
+int sv_knob_steps(const sa_ui *u, int k)
+{
+    const int pct = 50;                            /* 0..100 in twos */
+    int i = k - SV_K1;
+    if (k == SV_K_SELECT) return 140;              /* the tempo */
+    if (k < SV_K1 || k > SV_K4) return 0;
+    if (u->page == SV_PG_MAIN) return u->home2 == 1 ? (i < 2 ? pct : 0) : u->home2 == 2 || i == 1 ? 0 : pct;
+    if (u->page == SV_PG_MIXER) return u->mixmute ? 0 : pct;
+    if (u->page != SV_PG_LAYER || u->layer < 0) return 0;
+    switch (sv_page_now(u)) {
+    case SVP_HOME: return u->view == SV_V_DRUMS && i < 2 ? 0 : pct;
+    case SVP_MIX: return i == 0 ? pct : 0;
+    case SVP_KIT: return i > 0 ? pct : 0;
+    case SVP_PAN: return i == 1 ? pct : 0;
+    case SVP_3D: {
+        int on = u->g->s.d3[sv_clampi(u->g->ed[u->layer].part, 0, SA_SYNTHS - 1)].on;
+        return i == 1 && on == SA_3D_FIXED ? SA_AZ_STEPS : 0;
+    }
+    default: return 0;
+    }
+}
+
 void sv_knob(sa_ui *u, int k, int d)
 {
     sa_groove *g = u->g;
