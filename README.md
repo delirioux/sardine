@@ -15,13 +15,13 @@ second colour, until SEQ drops them in on the one.
 
 <p align="center"><img src="docs/sardine-main.gif" alt="MAIN, playing" width="240"></p>
 
-Every start is a fresh groove in one of twenty club styles, from slow dark NIGHT to GABBER. You play it like a DJ
+Every start is a fresh LOFI groove, with twenty club styles to go to from there, from slow dark NIGHT to GABBER. You play it like a DJ
 plays records: drop new lines in on the one, break it down and bring it back, swap parts, blend into the next style.
 All sounds are synthesised except the piano: six notes of a CC0 Kawai grand.
 
 ## Try it, install it
 
-Version 1.0.8:
+Version 1.0.9:
 
 - **[Try it in the browser](https://delirioux.github.io/sardine/try/)**: the whole firmware, the FM-1's screen and
   controls, sound and all, before you install anything.
@@ -37,7 +37,7 @@ puts Felucca itself back. Sardine reports itself as `FM-1_47727346`.
 
 1. **STYLE MIX** (GLO held): blend into another style like a DJ. The bass or kick plays on, the rest fades out, the
    new style fades in around it, in a key next door, at your volumes, the tempo gliding along.
-2. **Every start a fresh groove**: other sounds, patterns, kit and key, every time; any time again with SEQ held.
+2. **Every start a fresh groove**, in LOFI: other sounds, patterns, kit and key, every time; any time again with SEQ held.
 3. **Twenty styles**, each with its own tempo, kits, bass, chords, and two leads and lead lines of its own.
 4. **Tunes, not loops**: four-bar phrases (A A A' B), a PART B with its own lines and chords, A/B by itself, and
    EVOLVE reworking each part while it rests, so it never plays the same twice.
@@ -94,7 +94,7 @@ puts Felucca itself back. Sardine reports itself as `FM-1_47727346`.
   the scale); on DRUMS they play the drum you picked
 - EDIT: a step editor (STEP, LENGTH, NOTE, FILL) with ready fills; there the keys write the steps; on a drum, KNOB 4 solos it while you edit
 
-**Every start a fresh groove** (other sounds, patterns, kit, key), and one any time with SEQ held; eight sets keep the
+**Every start a fresh LOFI groove** (other sounds, patterns, kit, key), and one any time with SEQ held; eight sets keep the
 ones you want, LAST the last one.
 
 <p align="center">

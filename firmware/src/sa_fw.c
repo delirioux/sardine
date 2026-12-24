@@ -851,7 +851,7 @@ static void sa_fw_init(void)
     sa_prefs_load();
     sa_pref.boots++;                                         /* each start its own groove (the count kept) */
     sa_prefs_save();
-    sa_random(&sa_g.s, sa_pref.boots, &sa_pl);
+    sas_style_apply(&sa_g.s, SAS_START_STYLE, sa_pref.boots, &sa_pl);   /* (1.0.9: in LOFI) */
     sas_fix(&sa_g.s);                                        /* (the pump by the sounds' types) */
     sa_g.s.look = sa_pref.look;
     sa_g.s.palette = (uint8_t)(settings.palette % NPALETTES);

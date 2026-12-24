@@ -1,11 +1,11 @@
 # Sardine manual
 
-Sardine 1.0.8. Live club mixing on the FM-1: four layers, always there, each one on or OFF: **LEAD**, **CHORD**,
+Sardine 1.0.9. Live club mixing on the FM-1: four layers, always there, each one on or OFF: **LEAD**, **CHORD**,
 **BASS** and **DRUMS**. A layer is a sound and a pattern, bent by modifiers. Its sound, filter, pan and level act at
 once, as you turn; its pattern, steps and modifiers wait, in the second colour, until **SEQ** drops them in on the
 one: the next bar line.
 
-Every start is a fresh groove: other sounds, patterns, kit, key and tempo, ready to play. What you want to keep goes
+Every start is a fresh groove in the LOFI style: other sounds, patterns, kit, key and tempo, ready to play. What you want to keep goes
 into one of eight sets (SAVE, below).
 
 At power-on, under the logo, the LEDs do a test round: every button in turn, then the keys from both ends to the
@@ -20,7 +20,7 @@ middle, PLAY's green last, then all of them at once. One that stays dark in the 
 | FX | the layer's next page; past the last, back to its home page |
 | SELECT | the tempo, everywhere |
 | ALGORITHM | the layer's pattern (OFF first); it waits for SEQ. On HOME: PART A or B |
-| SEQ | drops what waits, on the next bar line (stopped: at once); nothing waiting, a LIVE build: its next layer in; held a second: **a whole new groove**, as at power-on (on the next 1); on HOME: **the part resting new** (below) |
+| SEQ | drops what waits, on the next bar line (stopped: at once); nothing waiting, a LIVE build: its next layer in; held a second: **a whole new groove** (on the next 1); on HOME: **the part resting new** (below) |
 | REC | on a layer: its EDIT (on GATE: the gate's steps on the keys); held: WOBBLE (below) |
 | SCL | the key and the chords, again: back |
 | SAVE | the sets, again: back |

@@ -555,6 +555,7 @@ static const sas_style SAS_STYLE[] = {
      {"DREAM", "SIGH"}, 50, "4 FLOOR", "SKIP", "HAT", "C", "RIM", "SYNCO"},
 };
 #define SAS_NSTYLES ((int)(sizeof SAS_STYLE / sizeof SAS_STYLE[0]))
+#define SAS_START_STYLE (SAS_NSTYLES - 1)                    /* (1.0.9) the power-on groove's style: LOFI, the last */
 static inline int sas_pat(int type, const char *name)        /* a pattern by name; -1 none */
 {
     int n = type == SA_T_DRUM ? sa_drum_pats() : sa_synth_pats();

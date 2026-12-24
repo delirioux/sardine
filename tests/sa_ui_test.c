@@ -775,6 +775,17 @@ int main(int argc, char **argv)
         sa_pool pool;
         sa_settings t;
         sas_pool_make(&pool);
+        CHECK(!strcmp(SAS_STYLE[SAS_START_STYLE].name, "LOFI"), "the power-on style: %s", SAS_STYLE[SAS_START_STYLE].name);
+        {   /* (1.0.9) one start after another: all LOFI, not the same groove twice running */
+            static sa_settings p, q;
+            int same = 0;
+            for (uint32_t b = 1; b <= 200; ++b) {
+                sas_style_apply(&q, SAS_START_STYLE, b, &pool);
+                same += b > 1 && !memcmp(&p, &q, sizeof p);
+                p = q;
+            }
+            CHECK(!same && q.style == SAS_START_STYLE, "200 starts in LOFI: %d the same as the one before", same);
+        }
         sas_style_apply(&t, 8, 3, &pool);          /* ACID */
         CHECK(!strcmp(sas_of(t.code[SA_L_BASS].sound)->name, "ACID") && t.bpm >= 128 && t.bpm <= 134 && t.style == 8,
               "ACID: the ACID bass, its tempo (%s %d)", sas_of(t.code[SA_L_BASS].sound)->name, t.bpm);
