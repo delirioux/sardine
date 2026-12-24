@@ -19,7 +19,7 @@ middle, PLAY's green last, then all of them at once. One that stays dark in the 
 | PRESETS | HOME, LEAD, CHORD, BASS, DRUMS: a layer always opens on its home page |
 | FX | the layer's next page; past the last, back to its home page |
 | SELECT | the tempo, everywhere |
-| ALGORITHM | the layer's pattern (OFF first); it waits for SEQ. On HOME: PART A or B |
+| ALGORITHM | the layer's pattern (OFF first); it waits for SEQ. On HOME: the **STYLE**, SEQ makes a fresh groove in it |
 | SEQ | drops what waits, on the next bar line (stopped: at once); nothing waiting, a LIVE build: its next layer in; held a second: **a whole new groove** (on the next 1); on HOME: **the part resting new** (below) |
 | REC | on a layer: its EDIT (on GATE: the gate's steps on the keys); held: WOBBLE (below) |
 | SCL | the key and the chords, again: back |
@@ -51,7 +51,7 @@ The footer shows the layer, a dot for each of its pages (the one open lit) and w
 5. Tension: hold **LFO** (SWEEP) or **REC** (WOBBLE) over a bar or two; hold **ENV** for a fill into the 1.
 6. The drop: hold **ARP** (BREAK) four bars or more, let go: the drums come back one by one. Or **OCT-** held (WASH) into
    it, dry on the 1.
-7. Somewhere else: **ALGORITHM** on HOME to PART B, its own lines and chords, on the next phrase.
+7. Somewhere else: HOME, **FX** twice, **PART** (KNOB 4) to B, its own lines and chords, on the next phrase.
 8. Keep what works: **SAVE** to a set. The end: hold **OCT+** (THROW) and stop, or **EDIT** (TAPE STOP).
 
 ## HOME
@@ -61,8 +61,12 @@ shows its sound dimmed and OFF, a muted one is crossed out. The knobs act at onc
 (the swing of the off sixteenths), **PUMP** (how deep the synth layers duck under the kick; each layer's own share on its PUMP page) and **SPACE** (the room:
 reverb and delay together; at 70 each sound has its own). **FX** on HOME turns the knobs over to **RESO** (resonance on the whole mix's
 filter, over each synth layer's own: ride FILTER down with it up for the filter-house sweep) and **WIDTH** (the stereo
-spread, 70: each sound's own) on **HOME SPACE**; FX again **HOME PARTS**: **PHRASE**, **A/B** and **EVOLVE** (below);
+spread, 70: each sound's own) on **HOME SPACE**; FX again **HOME PARTS**: **PHRASE**, **A/B**, **EVOLVE** and **PART** (below);
 FX again back.
+
+**ALGORITHM** on HOME picks the **STYLE**, all twenty round and round: the header names it, SEQ lights. **SEQ** makes a
+fresh groove in it, on the next 1 (stopped, at once), as on GLO's STYLE page. Until SEQ nothing changes: turn back to
+the style that plays, or leave HOME, and it is let go.
 
 **HOME** again on HOME: **HOME VIEW**. A scope for each layer, LEAD, CHORD, BASS and the DRUMS together, the sound as it
 plays (quiet ones small, a muted one dimmed). Under them what comes by itself: with ARC on, ARC drawn small (where the
@@ -79,8 +83,8 @@ the chord's root and is held, nothing after it; BASS and CHORD leave the last be
 the bass's last note is the root. **PHRASE** (HOME, FX) OFF plays every bar as written.
 
 Every groove has two parts. **PART B** is each synth layer's second line (another of its kind: another lead line,
-bass line, stab or pad; in a STYLE, the style's other line), busier hats and a progression of its own. **ALGORITHM**
-on HOME turns PART to A (left) or B (right): playing, it comes in on the next phrase (the header shows A, >B, B, B>A);
+bass line, stab or pad; in a STYLE, the style's other line), busier hats and a progression of its own. **PART**
+(HOME, FX twice, KNOB 4) turns to A (left) or B (right): playing, it comes in on the next phrase (the header shows A, >B, B, B>A);
 stopped, at once. **A/B** (HOME, FX) OFF, 8 or 16 bars: the parts take turns by themselves. While B is picked,
 ALGORITHM on a layer page picks that layer's B line (the top shows it) and KEY's third knob is **B CHORDS**; both wait for
 SEQ like any pattern. An edited (own) pattern is A's; B plays its line, or A's when B is "as A". An older set
@@ -94,7 +98,7 @@ rim or perc row), MORE two, and now and then new chords. The kick, snare and cla
 edited patterns, layers waiting for SEQ and layers that are OFF. With A/B every 8 bars and EVOLVE on, it never loops
 the same. **SEQ held a second on HOME** does it all at once, by hand: the part resting (B while A plays, A while B
 plays) gets new lines on every layer it can, and new chords (the header: NEW B). If no change is coming it says CUE IT:
-ALGORITHM on HOME cues it, or A/B brings it. SEQ held on any other page is still a whole new groove.
+PART on HOME PARTS cues it, or A/B brings it. SEQ held on any other page is still a whole new groove.
 
 PHRASE, A/B and EVOLVE (like INTRO, ARC and which layers are MANUAL) stay as you set them through every new groove,
 style, LIVE start and STYLE MIX (1.0.2): set once, on till you turn them off. They are taken as the new groove comes

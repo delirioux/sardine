@@ -23,6 +23,8 @@ past its end on a layer with all nine).
 a slow turn is a step a click as ever. Styles, sounds and other lists stay a step a click at any speed.
 
 1.0.9: Every start is a fresh groove in LOFI (it was any groove); SEQ held is a whole new one, as ever.
+ALGORITHM on HOME picks the style, SEQ takes it: a fresh groove in it, on the 1 (GLO's STYLE page is still there, with
+INTRO and ARC). PART A or B moved from there to HOME's PARTS page (FX twice), KNOB 4.
 
 - Four layers, always there, each on or OFF: LEAD, CHORD, BASS and DRUMS. PRESETS goes from one to the next, FX
   through a layer's pages (MIX: VOLUME TYPE INSTR MUTE, MANUAL, ARP, PAN, PAN 3D, PUMP, GATE, MOD; DRUMS: MIX, MANUAL, KIT, MOD), HOME back to them all
@@ -51,7 +53,7 @@ a slow turn is a step a click as ever. Styles, sounds and other lists stay a ste
   GARAGE, BREAKS, DUB, AMBIENT, ELECTRO, HAPPY, LOFI), a fresh groove in one on SEQ; INTRO and ARC (its build ending in WOBBLE, WASH on its last bar; drawn on the STYLE page, the bars to the drop)
 - GLO: a MIXER, the four layers' volumes, mutes and solos; STYLE; SONG, eight steps of sets played in turn
 - Phrases: the synth layers over four bars, A A A' B (a lift in bar 3, an answer on the root in bar 4); PART A and B,
-  each layer's second line and a progression of its own, on HOME's ALGORITHM or by themselves every 8 or 16 bars; a
+  each layer's second line and a progression of its own, on HOME's PARTS page or by themselves every 8 or 16 bars; a
   badge (A>B, B>A) blinks on the beats two bars before the change, on the eighths in the last bar; EVOLVE (LIGHT,
   MORE) reworks a part while it rests; SEQ held on HOME renews the resting part at once
 - SELECT is the tempo, ALGORITHM the pattern; SEQ drops what waits on the one; REC records steps on the keys

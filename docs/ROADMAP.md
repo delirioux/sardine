@@ -7,7 +7,7 @@ Sardine 1.0.9 has everything planned. What is left is listening on the FM-1 and 
 
 - PERC: tambourine, bongo, wood block, cowbell, cabasa, zap, in all their variations
 - Phrases: bar 3's lift and bar 4's answer on LEAD, CHORD and BASS; PHRASE OFF
-- PART B: switching on the phrase from HOME's ALGORITHM, A/B by itself every 8 and 16 bars, B CHORDS
+- PART B: switching on the phrase from HOME PARTS' KNOB 4, A/B by itself every 8 and 16 bars, B CHORDS
 - SONG: the steps in turn, each set on its bar line, empty and END steps passed
 - BREAK held over four bars: the drums back one by one
 - The LEAD after one pattern, its polyphony (a chord on the keys), and the lead sounds that lost their glide

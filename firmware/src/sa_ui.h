@@ -10,8 +10,9 @@
  * The controls
  *   SELECT     the tempo, everywhere
  *   PRESETS    HOME, LEAD, CHORD, BASS, DRUMS
- *   ALGORITHM  the pattern of the layer (OFF first; a drum: OFF, then REMOVE; + ADD: which drum). Waits for SEQ
- *   KNOB 1..4  HOME: FILTER FEEL PUMP SPACE (FX: RESO WIDTH). A synth layer's pages: its home CUTOFF RESO DRIVE ENV (at once);
+ *   ALGORITHM  the pattern of the layer (OFF first; a drum: OFF, then REMOVE; + ADD: which drum). Waits for SEQ.
+ *              HOME: the STYLE; SEQ: a fresh groove in it, on the 1
+ *   KNOB 1..4  HOME: FILTER FEEL PUMP SPACE (FX: RESO WIDTH; PHRASE A/B EVOLVE PART). A synth layer's pages: its home CUTOFF RESO DRIVE ENV (at once);
  *              SOUND (TYPE, SOUND, PUMP: at once); ARP (MODE RATE RANGE GATE); PAN (at once); 3D (MODE: OFF FIXED
  *              ORBIT RANDOM FLY, ANGLE or RATE, HEIGHT, DISTANCE: at once, headphones); PUMP (DEPTH RELEASE SOURCE ON, at once); GATE; MOD (the
  *              four modifiers); MIX (MUTE, LEVEL: at once). DRUMS: DRUM LEVEL ACCENT CHANCE; KIT (KIT TUNE TONE DECAY);
@@ -105,7 +106,7 @@ typedef struct {
     int back;                             /* the page KEY goes back to */
     int mback;                            /* the page the MIXER goes back to */
     int home2;                            /* HOME's page (FX turns them): 0 FILTER FEEL PUMP SPACE, 1 SPACE (RESO, WIDTH),
-                                           * 2 PARTS (PHRASE, A/B, EVOLVE), 3 VIEW (HOME again: the scopes, what comes) */
+                                           * 2 PARTS (PHRASE, A/B, EVOLVE, PART), 3 VIEW (HOME again: the scopes, what comes) */
     bool menu2;                           /* MENU's second page (FX): MIDI */
     uint8_t clock_ext;                    /* (1.0.2) MENU's CLOCK: 0 INT (Sardine's, sent out), 1 EXT (follows MIDI in) */
     uint8_t clock_in;                     /* (the glue: EXT, a clock coming in this last second) */
@@ -133,6 +134,7 @@ typedef struct {
     int seq_ms;
     uint8_t hb_down, moves;               /* MOVES: OCT- OCT+ EDIT REC held (a bit each, SV_MV_*); the moves on */
     int hb_ms[4];                         /* .. how long each has been held */
+    int home_style;                       /* (1.0.9) HOME: the style ALGORITHM picked + 1, waiting for SEQ (0: none) */
     int style_pick;                       /* the MIXER's STYLE page: the style SEQ makes a groove in */
     int scur;                             /* REC on a synth layer, EDIT: the step the keys write */
     int fill;                             /* EDIT: KNOB 2's FILL (0 CURR: the pattern as it was) */

@@ -314,7 +314,7 @@ static void sv_cards_of(sa_ui *u, sv_card *c)
             sv_card_txt(&c[0], "PHRASE", s->phrase ? "OFF" : "ON", s->phrase ? 0 : 1000, false);
             sv_card_txt(&c[1], "A/B", AB[s->abauto % SA_ABAUTOS], s->abauto * 500, false);
             sv_card_txt(&c[2], "EVOLVE", EV[s->evolve % SA_EVOLVES], s->evolve * 500, false);
-            sv_card_off(&c[3]);
+            sv_card_txt(&c[3], "PART", g->part_cue ? "B" : "A", g->part_cue ? 1000 : 0, g->playing && g->part_cue != g->part_b);
             return;
         }
         sv_card_txt(&c[0], "FILTER", s->filter >= 100 ? "OPEN" : "", s->filter * 10, false);
@@ -631,6 +631,11 @@ static void sv_head_title(const sa_ui *u, char *t, unsigned n)
     if (u->msg_ms > 0) { sv_cpy(t, u->msg, n); return; }
     switch (u->page) {
     case SV_PG_MAIN:
+        if (u->home_style) {                       /* (1.0.9) ALGORITHM's style, till SEQ takes it */
+            sv_cpy(t, "STYLE: ", n);
+            sv_cat(t, SAS_STYLE[sv_clampi(u->home_style - 1, 0, SAS_NSTYLES - 1)].name, n);
+            break;
+        }
         sv_cpy(t, u->home2 == 1 ? "HOME  SPACE" : u->home2 == 2 ? "HOME  PARTS" : u->home2 == 3 ? "HOME  VIEW" : u->g->playing ? u->g->chord_name : "HOME", n);
         sv_cat(t, u->g->part_b ? "  B" : u->g->part_cue ? "  >B" : "  A", n);
         if (u->g->part_b && !u->g->part_cue) sv_cat(t, ">A", n);
@@ -727,6 +732,8 @@ static void sv_draw_foot(sa_ui *u)
     if (u->page == SV_PG_SETS) {
         static const char *const ACT[SV_SA_ACTS] = {"REC: LOAD", "REC: STORE", "REC: NEW", "REC: CLEAR"};
         sv_cpy(r, g->set_next ? "IN ON THE 1" : ACT[sv_wrap(u->set_act, SV_SA_ACTS)], sizeof r);
+    } else if (u->page == SV_PG_MAIN && (u->home_style || g->set_next)) {   /* (1.0.9) a style picked, or coming in */
+        sv_cpy(r, u->home_style ? "SEQ: IN THIS STYLE" : "IN ON THE 1", sizeof r);
     } else if (sa_pending(g)) {
         sv_cpy(r, g->drop_armed ? "DROPS ON THE 1" : "SEQ: DROP", sizeof r);
     } else if (u->rec) {
@@ -755,7 +762,7 @@ static void sv_draw_foot(sa_ui *u)
     for (int i = 0; i < np; ++i)                   /* the layer's pages: the one open lit */
         cv_rect(6 + lw + i * 7, 22, 4, 4, i == u->fx ? T_ACCENT : T_LINE);
     int32_t yb = 17 + AF_M_CAP_Y + AF_M_CAP_H - AF_S_CAP_Y - AF_S_CAP_H;
-    if (r[0]) cv_text_r(230, yb, &AF_S, r, sa_pending(g) || g->set_next || u->rec ? T_ACCENT : T_MID, T_BG);
+    if (r[0]) cv_text_r(230, yb, &AF_S, r, sa_pending(g) || g->set_next || u->rec || u->home_style ? T_ACCENT : T_MID, T_BG);
     cv_blit(0, SV_FOOT_Y);
 }
 
@@ -2062,10 +2069,12 @@ void sv_knob(sa_ui *u, int k, int d)
     }
     if (k == SV_K_ALGO) {
         if (u->page == SV_PG_LAYER) sv_algo(u, d);
-        else if (u->page == SV_PG_MAIN && (d > 0) != g->part_cue) {   /* HOME: PART A or B, on the next phrase */
-            sa_part(g, d > 0);
-            sv_msg(u, g->playing ? (d > 0 ? "PART B ON THE PHRASE" : "PART A ON THE PHRASE") : d > 0 ? "PART B" : "PART A");
-            u->force = true;
+        else if (u->page == SV_PG_MAIN) {          /* (1.0.9) HOME: the STYLE, round and round; it waits for SEQ (back
+                                                    * on the style that is: nothing waits) */
+            int now = sv_clampi(s->style, 0, SAS_NSTYLES - 1);
+            int to = sv_wrap((u->home_style ? u->home_style - 1 : now) + d, SAS_NSTYLES);
+            u->home_style = to == now ? 0 : to + 1;
+            u->msg_ms = 0;                         /* (the header names it) */
         }
         return;
     }
@@ -2090,6 +2099,11 @@ void sv_knob(sa_ui *u, int k, int d)
             if (i == 0) s->phrase = (uint8_t)(d > 0 ? 0 : 1);
             else if (i == 1) s->abauto = (uint8_t)sv_clampi(s->abauto + d, 0, SA_ABAUTOS - 1);
             else if (i == 2) s->evolve = (uint8_t)sv_clampi(s->evolve + d, 0, SA_EVOLVES - 1);
+            else if (d && (d > 0) != g->part_cue) {   /* PART A or B, on the next phrase (1.0.9: here, was ALGORITHM's) */
+                sa_part(g, d > 0);
+                sv_msg(u, g->playing ? (d > 0 ? "PART B ON THE PHRASE" : "PART A ON THE PHRASE") : d > 0 ? "PART B" : "PART A");
+                u->force = true;
+            }
             return;
         }
         if (i == 0) s->filter = (uint8_t)sv_clampi(s->filter + d * 2, 0, 100);
@@ -2410,6 +2424,13 @@ static void sv_button_do(sa_ui *u, int b, bool down)
         return;
     switch (b) {
     case SV_B_SEQ:                                 /* drop what waits; on STYLE: a fresh groove in it */
+        if (u->page == SV_PG_MAIN && u->home_style) {   /* (1.0.9) HOME: a fresh groove in ALGORITHM's style */
+            u->req_act = SV_SA_STYLE;
+            u->req_slot = sv_clampi(u->home_style - 1, 0, SAS_NSTYLES - 1);
+            u->home_style = 0;
+            u->seq_fired = true;                   /* (this press is taken: held on, not NEW too) */
+            break;
+        }
         if (u->page == SV_PG_MIXER && u->mixmute == 6) {   /* STYLE MIX: a fresh groove in TO, mixed into */
             if (g->mx_state) { sv_msg(u, "MIXING"); break; }
             u->req_act = SV_SA_MIX;
@@ -2715,6 +2736,7 @@ void sv_tick(sa_ui *u, int ms)
     }
     if (u->hot_ms > 0) u->hot_ms -= ms;
     if (u->msg_ms > 0) u->msg_ms -= ms;
+    if (u->page != SV_PG_MAIN) u->home_style = 0;  /* (off HOME: the style picked there is let go) */
     if (u->main_ms > 0) u->main_ms -= ms;
     if (u->seq_down && !u->seq_fired && (u->seq_ms += ms) >= SV_NEW_MS && u->req_act < 0) {   /* SEQ held: NEW */
         u->seq_fired = true;

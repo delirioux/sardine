@@ -218,10 +218,46 @@ int main(int argc, char **argv)
     CHECK(g.s.evolve == 2, "EVOLVE: MORE");
     shot("02d_home_parts");
     sv_knob(&ui, SV_K3, -2);
+    sv_knob(&ui, SV_K4, 1);                        /* (1.0.9) PART, here */
+    CHECK(g.part_cue, "HOME PARTS, KNOB 4: PART B");
+    sv_knob(&ui, SV_K4, -1);
+    CHECK(!g.part_cue, "KNOB 4 back: PART A");
+    ui.msg_ms = 0;
     press(SV_B_FX);
     CHECK(!ui.home2, "FX again: FILTER FEEL PUMP SPACE");
     sv_knob(&ui, SV_K1, 0);
     g.s.mreso = 0;
+    {   /* (1.0.9) ALGORITHM on HOME: the STYLE, waiting for SEQ */
+        int st = g.s.style, cue = g.part_cue;
+        sv_knob(&ui, SV_K_ALGO, 1);
+        CHECK(ui.home_style == (st + 1) % SAS_NSTYLES + 1 && g.s.style == st && g.part_cue == cue && ui.req_act < 0,
+              "ALGORITHM on HOME: a style waits (%d)", ui.home_style);
+        sv_knob(&ui, SV_K_ALGO, -1);
+        CHECK(!ui.home_style, "back on the style that is: nothing waits");
+        g.s.style = SAS_NSTYLES - 1;
+        sv_knob(&ui, SV_K_ALGO, 1);
+        CHECK(ui.home_style == 1, "past the last style: the first (%d)", ui.home_style);
+        g.s.style = (uint8_t)st;
+        for (int k = 0; k < SAS_NSTYLES; ++k) {    /* (each name fits the header) */
+            char n[32] = "02e_home_style_";
+            ui.home_style = k + 1;
+            strcat(n, SAS_STYLE[k].name);
+            shot(n);
+        }
+        sv_knob(&ui, SV_K_PRESETS, 1);
+        sv_tick(&ui, 16);
+        sv_knob(&ui, SV_K_PRESETS, -1);
+        CHECK(ui.page == SV_PG_MAIN && !ui.home_style, "off HOME and back: let go");
+        sv_knob(&ui, SV_K_ALGO, 2);
+        int want = ui.home_style - 1;
+        sv_button(&ui, SV_B_SEQ, true);
+        CHECK(ui.req_act == SV_SA_STYLE && ui.req_slot == want && !ui.home_style, "SEQ: a groove in it (%d)", ui.req_slot);
+        ui.req_act = -1;
+        for (int k = 0; k < 100; ++k) sv_tick(&ui, 16);
+        CHECK(ui.req_act < 0, "SEQ held on: not a new part too");
+        sv_button(&ui, SV_B_SEQ, false);
+        ui.msg_ms = 0;
+    }
     /* PRESETS at the ends: nothing to redraw */
     sv_draw(&ui);
     sv_knob(&ui, SV_K_PRESETS, -1);

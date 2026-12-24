@@ -68,7 +68,7 @@ puts Felucca itself back. Sardine reports itself as `FM-1_47727346`.
 
 - The synth layers phrase over four bars (A A A' B): bar 3 lifts, bar 4 answers on the root and leaves room for the fill
 - Sixteen lead MELODIES over 2 or 4 bars, a call and its answer, moving with the chords; leads that hold their notes
-- Every groove has a PART B, its own lines and chords: ALGORITHM on HOME, or by itself every 8 or 16 bars; a badge
+- Every groove has a PART B, its own lines and chords: HOME's PARTS page (FX twice, KNOB 4), or by itself every 8 or 16 bars; a badge
   blinks before it turns; EVOLVE reworks each part while it rests; SEQ held on HOME renews the resting part at once
 - MANUAL on any layer: Sardine changes nothing on it by itself (no phrases, B line, EVOLVE, INTRO or ARC); you play it
 - LIVE: a mix built by hand, from the kick alone or a soft pad, a layer at a time on SEQ (or every 8 or 16 bars)
@@ -116,7 +116,7 @@ ones you want, LAST the last one.
 | PRESETS | HOME, LEAD, CHORD, BASS, DRUMS |
 | FX | the layer's next page (MIX, MANUAL, …); on HOME: SPACE, then PARTS |
 | SELECT | the tempo |
-| ALGORITHM | the layer's pattern (waits for SEQ); on HOME: PART A or B |
+| ALGORITHM | the layer's pattern (waits for SEQ); on HOME: the style (SEQ: a fresh groove in it) |
 | SEQ | drops what waits, on the next bar line; in a LIVE build, the next layer; held: a whole new groove (on HOME: the part resting new) |
 | EDIT (or REC) | the pattern editor: the only place the keys change a pattern |
 | SCL / SAVE | the key and the chords / the sets |

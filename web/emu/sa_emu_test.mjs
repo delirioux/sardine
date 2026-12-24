@@ -167,6 +167,13 @@ const nor = new Uint8Array(w.memory.buffer, w.web_nor(), w.web_nor_size()).slice
     w.web_buttons(1 << B.SEQ); run(1.3); w.web_buttons(0); run(0.3);
     check("HOME, SEQ held: the part resting new, the one playing as it is", w.web_da_partb() !== b0 && w.web_da_groove() === a0);
   }
+  {   // (1.0.9) ALGORITHM on HOME: a style, SEQ takes it (GABBER's neighbour HARD, 140..148)
+    const g1 = w.web_da_groove();
+    w.web_enc(EN.ALGO, -1); run(0.3);
+    const waits = w.web_da_groove() === g1;
+    press(B.SEQ); run(3);
+    check(`HOME, ALGORITHM and SEQ: a groove in the style before (${w.web_da_bpm()} BPM)`, waits && w.web_da_groove() !== g1 && w.web_da_bpm() >= 140 && w.web_da_bpm() <= 148);
+  }
   // (0.8.35) an in-key kit (HYPNO): the kick on each bar's chord root
   {
     w.web_test_kit(20); run(0.2);
