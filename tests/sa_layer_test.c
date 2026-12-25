@@ -592,6 +592,31 @@ int main(void)
         CHECK(z.progb != 0 && z.patb[BS] != 0 && z.patb[BS] != z.code[BS].pat + 1, "a fresh groove has a B");
     }
 
+    /* the pump on BEAT: down on the sequencer's beats, also after a tempo change and far into a set */
+    {
+        static const int BPM[] = {120, 121, 128, 174};
+        sa_init(&g, SR);
+        sa_set_sound(&g, snd, 0);
+        g.s.pump = 100;
+        g.s.pl[0] = (sa_pumpl){100, 0, SA_PS_BEAT, 1};
+        g.s.bpm = 120;
+        sa_play(&g, true);
+        for (int i = 0; i < 4; ++i) {
+            g.s.bpm = (uint8_t)BPM[i];
+            sa_process(&g, (int)(SR * 30.0f));
+            int off = 0, on = 0;
+            for (int b = 0; b < (int)SR * 8 / 64; ++b) {
+                sa_process(&g, 64);
+                int t = g.tick % 24;
+                if (t == 1 && g.duck[0] < 60) off++;                 /* 15..40 ms after the beat: held down */
+                if (t >= 12 && t <= 22 && g.duck[0]) off++;          /* back long before the next */
+                on += t == 1;
+            }
+            CHECK(on > 0 && !off, "the pump on the beat at %d BPM (%d blocks off it)", BPM[i], off);
+        }
+        sa_play(&g, false);
+    }
+
     if (fails) { printf("sa_layer_test: %d failed\n", fails); return 1; }
     printf("sa_layer_test: all passed\n");
     return 0;

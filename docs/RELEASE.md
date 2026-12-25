@@ -1,4 +1,4 @@
-Sardine 1.0.9: live club mixing for the FM-1. Everything planned is in; from here on it is listening and tuning.
+Sardine 1.1.0: live club mixing for the FM-1. Everything planned is in; from here on it is listening and tuning.
 
 1.0.1: the PUMP you hear: its dip in dB (down to -18 dB), held 30 ms on the kick, back like a sidechain's release.
 
@@ -25,6 +25,9 @@ a slow turn is a step a click as ever. Styles, sounds and other lists stay a ste
 1.0.9: Every start is a fresh groove in LOFI (it was any groove); SEQ held is a whole new one, as ever.
 ALGORITHM on HOME picks the style, SEQ takes it: a fresh groove in it, on the 1 (GLO's STYLE page is still there, with
 INTRO and ARC). PART A or B moved from there to HOME's PARTS page (FX twice), KNOB 4.
+
+1.1.0: PUMP with SOURCE on BEAT stays on the beat after a tempo change, over a long set and with MIDI clock in; it could
+slide off it until the next PLAY.
 
 - Four layers, always there, each on or OFF: LEAD, CHORD, BASS and DRUMS. PRESETS goes from one to the next, FX
   through a layer's pages (MIX: VOLUME TYPE INSTR MUTE, MANUAL, ARP, PAN, PAN 3D, PUMP, GATE, MOD; DRUMS: MIX, MANUAL, KIT, MOD), HOME back to them all

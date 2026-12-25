@@ -2169,6 +2169,7 @@ void sa_play(sa_groove *g, bool on)
     sa_mix_end(g);
     g->playing = on;
     g->clock = 0;
+    g->beat_clock = 0;
     g->wait = 0.0f;
     g->ext_credit = 0;                             /* (MIDI clock in: the first pulse after this, the 1) */
     g->tick = SA_TPB - 1;                          /* the first tick wraps into bar 0 (its bar line) */
@@ -2393,6 +2394,7 @@ static void do_tick(sa_groove *g)
     }
     int t = g->tick;
     float tf = tick_frames(g);
+    if (t % 24 == 0) g->beat_clock = g->clock;     /* (the sequencer's own beat: any tempo, MIDI clock in too) */
     if (t == 48 && g->arr_fill && !g->fill_on) {   /* ARC: a roll on the last half bar */
         g->fill_on = 1;
         g->fill_step = 8;
@@ -2474,8 +2476,7 @@ static void pump_block(sa_groove *g)
         float d = 0.0f, t = -1.0f;
         if (g->playing && pl->on && pl->depth && g->s.pump) {
             if (pl->src == SA_PS_BEAT) {
-                uint32_t fpb = (uint32_t)(g->sr * beat);
-                t = fpb ? (float)(g->clock % fpb) / g->sr : -1.0f;
+                t = (float)(g->clock - g->beat_clock) / g->sr;
             } else if (g->kicked) {
                 t = (float)(g->clock - g->kick_clock) / g->sr;
             }
