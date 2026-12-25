@@ -2,6 +2,8 @@
 
 **[Quick cheat sheet](https://delirioux.github.io/sardine/cheatsheet/): every way to change the sound, and how.**
 
+**[Sardine button map basic](docs/button-map-basic.png): where each button takes you, on one page.**
+
 <p align="center"><img src="docs/sardine-logo.png" alt="Sardine" width="320"></p>
 
 # Sardine
