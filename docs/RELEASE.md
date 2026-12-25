@@ -1,4 +1,4 @@
-Sardine 1.1.0: live club mixing for the FM-1. Everything planned is in; from here on it is listening and tuning.
+Sardine 1.2.0: live club mixing for the FM-1. Everything planned is in; from here on it is listening and tuning.
 
 1.0.1: the PUMP you hear: its dip in dB (down to -18 dB), held 30 ms on the kick, back like a sidechain's release.
 
@@ -28,6 +28,10 @@ INTRO and ARC). PART A or B moved from there to HOME's PARTS page (FX twice), KN
 
 1.1.0: PUMP with SOURCE on BEAT stays on the beat after a tempo change, over a long set and with MIDI clock in; it could
 slide off it until the next PLAY.
+
+1.2.0: the whole mix finished: a small stereo room round it (HOME's SPACE sets how much, 0 none), a little less boxy in
+the low-mids and more open on top. GLUE (HOME, FX, KNOB 3): a compressor over the mix, SOFT, FULL or OFF, the same
+wherever the MASTER knob is, kept over power-off. Your saved grooves stay as they are.
 
 - Four layers, always there, each on or OFF: LEAD, CHORD, BASS and DRUMS. PRESETS goes from one to the next, FX
   through a layer's pages (MIX: VOLUME TYPE INSTR MUTE, MANUAL, ARP, PAN, PAN 3D, PUMP, GATE, MOD; DRUMS: MIX, MANUAL, KIT, MOD), HOME back to them all

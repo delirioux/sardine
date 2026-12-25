@@ -62,6 +62,7 @@ enum { SVP_HOME, SVP_SOUND, SVP_ARP, SVP_PAN, SVP_GATE, SVP_MOD, SVP_MIX, SVP_KI
 enum { SV_SA_LOAD, SV_SA_STORE, SV_SA_NEW, SV_SA_CLEAR, SV_SA_ACTS, SV_SA_STYLE = 9, SV_SA_LIVE = 10, SV_SA_MIX = 11,
        SV_SA_PART = 12 };   /* (STYLE, LIVE, STYLE MIX:
                                                                                                   * GLO's pages) */
+enum { SV_GLUE_OFF, SV_GLUE_SOFT, SV_GLUE_FULL, SV_GLUES };   /* sa_master.c */
 typedef struct {
     uint8_t used, bpm, key, scale, kit, nsyn;
     uint8_t snd[SA_SYNTHS];                           /* its synth layers' sounds */
@@ -107,6 +108,7 @@ typedef struct {
     int mback;                            /* the page the MIXER goes back to */
     int home2;                            /* HOME's page (FX turns them): 0 FILTER FEEL PUMP SPACE, 1 SPACE (RESO, WIDTH),
                                            * 2 PARTS (PHRASE, A/B, EVOLVE, PART), 3 VIEW (HOME again: the scopes, what comes) */
+    uint8_t glue;                         /* (1.2) HOME SPACE's GLUE, the mix's compressor: SV_GLUE_* (kept with the preferences) */
     bool menu2;                           /* MENU's second page (FX): MIDI */
     uint8_t clock_ext;                    /* (1.0.2) MENU's CLOCK: 0 INT (Sardine's, sent out), 1 EXT (follows MIDI in) */
     uint8_t clock_in;                     /* (the glue: EXT, a clock coming in this last second) */

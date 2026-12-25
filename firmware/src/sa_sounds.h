@@ -778,6 +778,9 @@ static inline void sas_song(const sa_settings *s)
     song.g[G_RSIZE] = 92;                        /* (0.3: a big hall for the wide sounds; the drums send little) */
     song.g[G_RDAMP] = 42;
     song.g[G_RTYPE] = 2;                          /* HALL (params.c N_RTYPE) */
+#if FELUCCA_SARDINE
+    sam_room = s->reverb;                         /* (the mix bus's small room: sa_master.c) */
+#endif
 }
 
 #endif

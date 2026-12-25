@@ -211,6 +211,10 @@ int main(int argc, char **argv)
     press(SV_B_FX);
     sv_knob(&ui, SV_K1, 20);
     CHECK(ui.home2 && g.s.mreso == 40, "HOME, FX: RESO (%d)", g.s.mreso);
+    CHECK(ui.glue == SV_GLUE_SOFT, "GLUE: SOFT by default");
+    sv_knob(&ui, SV_K3, 1);
+    CHECK(ui.glue == SV_GLUE_FULL, "KNOB 3: GLUE FULL");
+    sv_knob(&ui, SV_K3, -1);
     shot("02c_home_reso");
     press(SV_B_FX);                                /* (0.8.32) PARTS: PHRASE A/B EVOLVE */
     CHECK(ui.home2 == 2, "FX again: HOME PARTS");

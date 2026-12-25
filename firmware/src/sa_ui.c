@@ -301,10 +301,11 @@ static void sv_cards_of(sa_ui *u, sv_card *c)
     char t[20];
     switch (u->page) {
     case SV_PG_MAIN:
-        if (u->home2 == 1) {                       /* HOME, FX: SPACE, the whole mix's RESO and WIDTH */
+        if (u->home2 == 1) {                       /* HOME, FX: SPACE, the whole mix's RESO, WIDTH and GLUE */
             sv_card_num(&c[0], "RESO", s->mreso, 0, 100);
             sv_card_num(&c[1], "WIDTH", s->width, 0, 100);
-            sv_card_off(&c[2]);
+            static const char *const GL[SV_GLUES] = {"OFF", "SOFT", "FULL"};
+            sv_card_txt(&c[2], "GLUE", GL[u->glue % SV_GLUES], u->glue * 500, false);   /* (1.2) */
             sv_card_off(&c[3]);
             return;
         }
@@ -1848,6 +1849,7 @@ void sv_init(sa_ui *u, sa_groove *g)
     u->layer = -1;
     u->hot = -1;
     u->batt = 3;
+    u->glue = SV_GLUE_SOFT;
     u->pv_layer = -1;
     u->req_act = -1;
     u->song_step = -1;
@@ -2093,6 +2095,7 @@ void sv_knob(sa_ui *u, int k, int d)
         if (u->home2 == 1) {
             if (i == 0) s->mreso = (uint8_t)sv_clampi(s->mreso + d * 2, 0, 100);
             else if (i == 1) s->width = (uint8_t)sv_clampi(s->width + d * 2, 0, 100);
+            else if (i == 2) u->glue = (uint8_t)sv_clampi(u->glue + (d > 0) - (d < 0), 0, SV_GLUES - 1);
             return;
         }
         if (u->home2 == 2) {

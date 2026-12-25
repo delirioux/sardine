@@ -1,6 +1,6 @@
 # Sardine manual
 
-Sardine 1.1.0. Live club mixing on the FM-1: four layers, always there, each one on or OFF: **LEAD**, **CHORD**,
+Sardine 1.2.0. Live club mixing on the FM-1: four layers, always there, each one on or OFF: **LEAD**, **CHORD**,
 **BASS** and **DRUMS**. A layer is a sound and a pattern, bent by modifiers. Its sound, filter, pan and level act at
 once, as you turn; its pattern, steps and modifiers wait, in the second colour, until **SEQ** drops them in on the
 one: the next bar line.
@@ -61,7 +61,7 @@ shows its sound dimmed and OFF, a muted one is crossed out. The knobs act at onc
 (the swing of the off sixteenths), **PUMP** (how deep the synth layers duck under the kick; each layer's own share on its PUMP page) and **SPACE** (the room:
 reverb and delay together; at 70 each sound has its own). **FX** on HOME turns the knobs over to **RESO** (resonance on the whole mix's
 filter, over each synth layer's own: ride FILTER down with it up for the filter-house sweep) and **WIDTH** (the stereo
-spread, 70: each sound's own) on **HOME SPACE**; FX again **HOME PARTS**: **PHRASE**, **A/B**, **EVOLVE** and **PART** (below);
+spread, 70: each sound's own) and **GLUE** (KNOB 3: a compressor over the whole mix, SOFT by default, FULL or OFF; kept over power-off) on **HOME SPACE**; FX again **HOME PARTS**: **PHRASE**, **A/B**, **EVOLVE** and **PART** (below);
 FX again back.
 
 **ALGORITHM** on HOME picks the **STYLE**, all twenty round and round: the header names it, SEQ lights. **SEQ** makes a
