@@ -6,6 +6,7 @@
   ],
   "play": "https://delirioux.github.io/sardine/try/",
   "cheat": "https://delirioux.github.io/sardine/cheatsheet/",
+  "video": "https://raw.githubusercontent.com/delirioux/sardine/main/docs/sardine-video.mp4",
   "image": "docs/card.png",
   "color": "#CEFF18",
   "sounds": "CC0: Kawai grand from Versilian Studios' VCSL; drums synthesized by Felucca's tools/gen_waves.py (Hügelton Sample Pack, CC0 1.0)"
