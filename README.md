@@ -23,7 +23,7 @@ All sounds are synthesised except the piano: six notes of a CC0 Kawai grand.
 
 ## Try it, install it
 
-Version 1.2.0:
+Version 1.2.1:
 
 - **[Try it in the browser](https://delirioux.github.io/sardine/try/)**: the whole firmware, the FM-1's screen and
   controls, sound and all, before you install anything.

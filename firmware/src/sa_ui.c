@@ -685,29 +685,35 @@ static void sv_draw_head(sa_ui *u)
     if (!u->force && sig == u->sig_head)
         return;
     u->sig_head = sig;
+    /* a message too long for its room has the badge's and the battery's too while it shows, a longer one the tempo's: its
+     * end is often its number (cv_text_fit: the host's layout lint reports one that is cut even so) */
+    int32_t mw = u->msg_ms > 0 ? text_w(&AF_S, m) : 0;
+    bool wide = mw > 208 - 62 - (bd[0] ? text_w(&AF_S, bd) + 10 : 0) - (ab ? text_w(&AF_S, "A>B") + 10 : 0);
+    bool longer = mw > 234 - 62 && !hot;
+    if (wide) bd[0] = 0, ab = 0;
     cv_begin(240, SV_HEAD, T_BG);
     sv_icon_mid(8, SV_HEAD / 2, 16, g->playing ? ICON_X_PLAY : ICON_X_STOP, g->playing ? T_THEME : T_MID, T_BG);
     sv_fmt_int(b, g->s.bpm);
-    cv_text_on(28, CAP_IN(M, SV_HEAD), &AF_M, b, hot ? T_ACCENT : T_TEXT, T_BG);
-    int32_t right = 208;
+    if (!longer) cv_text_on(28, CAP_IN(M, SV_HEAD), &AF_M, b, hot ? T_ACCENT : T_TEXT, T_BG);
+    int32_t right = wide ? 234 : 208, mx = longer ? 24 : 62;
     if (bd[0]) {
-        int32_t w = text_w(&AF_S, bd) + 10;
+        int32_t w = text_w(&AF_S, bd) + 6;
         cv_rrect(right - w, 4, w, SV_HEAD - 8, 3, T_ACCENT, T_BG);
         cv_text_in(right - w, 4 + CAP_IN(S, SV_HEAD - 8), w, &AF_S, bd, T_INK, T_ACCENT);
-        right -= w + 6;
+        right -= w + 4;
     }
     if (ab) {
         const char *ps = to_b ? "A>B" : "B>A";
-        int32_t w = text_w(&AF_S, ps) + 10;
+        int32_t w = text_w(&AF_S, ps) + 6;
         bool lit = ab == 2;
         cv_rrect(right - w, 4, w, SV_HEAD - 8, 3, lit ? T_ACCENT : ux_mix(T_BG, T_ACCENT, 25), T_BG);
         cv_text_in(right - w, 4 + CAP_IN(S, SV_HEAD - 8), w, &AF_S, ps, lit ? T_INK : T_MID,
                    lit ? T_ACCENT : ux_mix(T_BG, T_ACCENT, 25));
-        right -= w + 6;
+        right -= w + 4;
     }
     if (m[0])
-        cv_free_text(62, CAP_IN(S, SV_HEAD), &AF_S, m, u->msg_ms > 0 ? T_TEXT : T_THEME, T_BG, right - 62);
-    {
+        cv_text_fit(mx, CAP_IN(S, SV_HEAD), &AF_S, m, u->msg_ms > 0 ? T_TEXT : T_THEME, T_BG, right - mx);
+    if (!wide) {
         static const uint8_t BAT[5] = {ICON_X_BAT0, ICON_X_BAT1, ICON_X_BAT3, ICON_X_BAT4, ICON_X_BAT_CHG};
         int lv = sv_clampi(u->batt, 0, 4);
         sv_icon_mid(214, SV_HEAD / 2, 24, BAT[lv], lv == 1 ? T_ACCENT : lv == 0 ? T_MID : T_THEME, T_BG);
