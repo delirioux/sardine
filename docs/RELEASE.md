@@ -1,4 +1,4 @@
-Sardine 1.2.1: live club mixing for the FM-1. Everything planned is in; from here on it is listening and tuning.
+Sardine 1.2.2: live club mixing for the FM-1. Everything planned is in; from here on it is listening and tuning.
 
 1.0.1: the PUMP you hear: its dip in dB (down to -18 dB), held 30 ms on the kick, back like a sidechain's release.
 
@@ -32,6 +32,9 @@ slide off it until the next PLAY.
 1.2.0: the whole mix finished: a small stereo room round it (HOME's SPACE sets how much, 0 none), a little less boxy in
 the low-mids and more open on top. GLUE (HOME, FX, KNOB 3): a compressor over the mix, SOFT, FULL or OFF, the same
 wherever the MASTER knob is, kept over power-off. Your saved grooves stay as they are.
+
+1.2.2: the FM-1 shows how an install goes: UPDATING with a bar and a percentage, and the keys light up from left to right
+along with it, in place of a black screen. If the cable drops it says USB LOST, and at the end DONE.
 
 1.2.1: the messages at the top of the screen show whole: a long one has the badges' and the battery's room while it
 shows, a very long one the tempo's.
